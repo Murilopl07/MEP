@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-07-05T18:54:27.000Z",
+  "avaliador": {
+    "email": "avaliador.exemplo@senai.br"
+  },
+  "projeto": {
+    "numero": "42",
+    "categoria": "Inovação Tecnológica",
+    "categoriaId": "inovacao"
+  },
+  "avaliacao": {
+    "criterios": [
+      {
+        "id": "relevancia",
+        "title": "Relevância e contexto do problema",
+        "scored": true,
+        "score": 9,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "definicao",
+        "title": "Definição do problema e objetivos",
+        "scored": true,
+        "score": 8,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "metodologia",
+        "title": "Metodologia",
+        "scored": true,
+        "score": 10,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "fontes",
+        "title": "Fontes de dados e referências",
+        "scored": true,
+        "score": 7,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "resultados",
+        "title": "Resultados e análise",
+        "scored": true,
+        "score": 9,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "consideracoes",
+        "title": "Considerações finais",
+        "scored": true,
+        "score": 8,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "qualidade",
+        "title": "Qualidade científica e originalidade do trabalho",
+        "scored": true,
+        "score": 9,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "desenvoltura",
+        "title": "Desenvoltura, respostas e engajamento dos autores",
+        "scored": true,
+        "score": 10,
+        "excludedFromAverage": false
+      },
+      {
+        "id": "caderno_campo",
+        "title": "Possui caderno de campo e/ou relatório?",
+        "scored": false,
+        "answer": "sim"
+      }
+    ],
+    "media": 8.75,
+    "criteriosConsiderados": 8,
+    "criteriosTotal": 8
+  }
+}

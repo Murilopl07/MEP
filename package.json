@@ -1,0 +1,8 @@
+{
+  "name": "mep-avaliacao",
+  "version": "1.0.0",
+  "description": "Sistema web de avaliação de projetos científicos e técnicos — MEP Avaliação",
+  "scripts": {
+    "start": "npx --yes serve . -p 3000"
+  }
+}

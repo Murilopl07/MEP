@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MEP Avaliação — Sistema de avaliação de projetos científicos e técnicos" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>MEP Avaliação</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__inner">
+          <div class="header__logo">
+            <div class="header__icon">MEP</div>
+            <div>
+              <div class="header__title">MEP Avaliação</div>
+              <div class="header__subtitle">Projetos Científicos e Técnicos</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="progress" aria-label="Progresso da avaliação">
+        <ol class="progress__steps" id="progress-steps"></ol>
+        <div class="progress__labels" id="progress-labels"></div>
+      </nav>
+
+      <main class="main">
+        <div id="alert-box" class="alert alert--error" hidden role="alert"></div>
+
+        <!-- Step 0: Email -->
+        <section class="step active" id="step-0" aria-labelledby="step0-title">
+          <div class="step__header">
+            <h1 class="step__title" id="step0-title">Identificação do Avaliador</h1>
+            <p class="step__description">
+              Informe seu e-mail para registro e identificação futura no sistema.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label" for="email">
+                E-mail <span class="required">*</span>
+              </label>
+              <input
+                class="form-input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seu.email@exemplo.com"
+                autocomplete="email"
+                required
+              />
+              <p class="form-hint">Seu e-mail será enviado ao n8n para controle das avaliações.</p>
+              <p class="form-error">Informe um e-mail válido.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--primary btn--full" id="btn-step0-next">
+              Continuar
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 1: Project Number -->
+        <section class="step" id="step-1" aria-labelledby="step1-title">
+          <div class="step__header">
+            <h1 class="step__title" id="step1-title">Número do Projeto</h1>
+            <p class="step__description">
+              Informe o número identificador do projeto que será avaliado.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label" for="project-number">
+                Número do Projeto <span class="required">*</span>
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="project-number"
+                name="project-number"
+                placeholder="Ex: 001, 042, A-15..."
+                inputmode="text"
+                required
+              />
+              <p class="form-hint">Utilize o número conforme a ficha ou cartaz do projeto na Mostra.</p>
+              <p class="form-error">Informe o número do projeto.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--secondary" id="btn-step1-back">Voltar</button>
+            <button type="button" class="btn btn--primary" id="btn-step1-next">Continuar</button>
+          </div>
+        </section>
+
+        <!-- Step 2: Category -->
+        <section class="step" id="step-2" aria-labelledby="step2-title">
+          <div class="step__header">
+            <h1 class="step__title" id="step2-title">Categoria do Projeto</h1>
+            <p class="step__description">
+              Selecione a categoria correspondente ao projeto avaliado.
+            </p>
+          </div>
+
+          <div class="category-grid" id="category-grid" role="group" aria-label="Categorias de avaliação"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--secondary" id="btn-step2-back">Voltar</button>
+            <button type="button" class="btn btn--primary" id="btn-step2-next">Continuar</button>
+          </div>
+        </section>
+
+        <!-- Step 3: Evaluation -->
+        <section class="step" id="step-3" aria-labelledby="step3-title">
+          <div class="step__header">
+            <h1 class="step__title" id="step3-title">Avaliação</h1>
+            <p class="step__description">
+              Categoria: <strong id="evaluation-category-name"></strong>
+            </p>
+          </div>
+
+          <div class="alert alert--info">
+            Cada critério deve receber uma nota de 0 a 10. Todas as notas entram no cálculo da média final.
+          </div>
+
+          <div id="evaluation-form"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--secondary" id="btn-step3-back">Voltar</button>
+            <button type="button" class="btn btn--primary" id="btn-step3-next">Revisar Avaliação</button>
+          </div>
+        </section>
+
+        <!-- Step 4: Confirmation -->
+        <section class="step" id="step-4" aria-labelledby="step4-title">
+          <div class="step__header">
+            <h1 class="step__title" id="step4-title">Confirmação</h1>
+            <p class="step__description">
+              Revise os dados antes de enviar a avaliação para a planilha via n8n.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="summary-grid">
+              <div class="summary-item">
+                <span class="summary-item__label">Avaliador</span>
+                <span class="summary-item__value" id="summary-email"></span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-item__label">Projeto</span>
+                <span class="summary-item__value" id="summary-project"></span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-item__label">Categoria</span>
+                <span class="summary-item__value" id="summary-category"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-average">
+            <div class="summary-average__label">Média Final</div>
+            <div class="summary-average__value" id="summary-average">0,00</div>
+            <div class="summary-average__note" id="summary-counted"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-secondary)">
+              Detalhamento por Critério
+            </h2>
+            <div class="summary-grid" id="summary-details"></div>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>Enviando avaliação...</span>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--secondary" id="btn-step4-back">Voltar</button>
+            <button type="button" class="btn btn--primary" id="btn-submit">Enviar Avaliação</button>
+          </div>
+        </section>
+
+        <!-- Step 5: Success -->
+        <section class="step" id="step-5" aria-labelledby="step5-title">
+          <div class="success">
+            <div class="success__icon" aria-hidden="true">✓</div>
+            <h1 class="success__title" id="step5-title">Avaliação Enviada!</h1>
+            <p class="success__text">
+              Sua avaliação foi registrada com sucesso. Média final:
+              <strong id="success-average"></strong>
+            </p>
+            <button type="button" class="btn btn--primary btn--full" id="btn-new-evaluation">
+              Nova Avaliação
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        MEP Avaliação &copy; 2026 — Sistema de avaliação de projetos científicos e técnicos
+      </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

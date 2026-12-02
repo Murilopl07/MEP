@@ -1,0 +1,86 @@
+{
+  "name": "MEP - Avaliação de Projetos para Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mep-avaliacao",
+        "options": {}
+      },
+      "id": "c1f7a0b3-f254-46b5-8ea5-b54eb4fb2b13",
+      "name": "Webhook MEP",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [200, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "// O n8n às vezes coloca o body dentro de .body (depende da versão)\n// Este código funciona nos dois casos\nconst raw = $input.item.json;\nconst item = raw.body ?? raw;\n\nif (!item.avaliador || !item.projeto || !item.avaliacao) {\n  throw new Error('Payload inválido. Dados recebidos: ' + JSON.stringify(raw));\n}\n\nreturn {\n  json: {\n    Projeto: item.projeto.numero,\n    avaliador: item.avaliador.email,\n    categoria: item.projeto.categoria,\n    nota: item.avaliacao.media\n  }\n};"
+      },
+      "id": "e6a25b39-bc48-4357-96a2-6eb6ad3b0db6",
+      "name": "Formatar para Sheets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 220]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a7f4c2d1-88cd-4e5b-b2e3-9c3e1d47a8f2",
+      "name": "Adicionar no Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [640, 220]
+    }
+  ],
+  "connections": {
+    "Webhook MEP": {
+      "main": [
+        [
+          {
+            "node": "Formatar para Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatar para Sheets": {
+      "main": [
+        [
+          {
+            "node": "Adicionar no Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f7d75a13-81b3-4f96-be0a-d8c9735d4682",
+  "meta": {
+    "instanceId": "instance-id-placeholder"
+  },
+  "id": "workflow-placeholder",
+  "tags": []
+}
